@@ -1,5 +1,5 @@
 /*
-  TA1FM LoRa APRS iGate & Digi V2.1.0 (factory AP and backup restore fix)
+  TA1FM LoRa APRS iGate - Digi - Tracker - Messages V2.1.0 (factory AP startup and settings backup restore)
   Heltec Wireless Stick Lite V3 (ESP32-S3 + SX1262), SSD1306 / SH1106 / OFF on Wire1
   RadioLib 7.8.1, Adafruit SSD1306, Adafruit SH110X, Adafruit GFX
   APRS-IS iGate + optional backup RF digipeater. Own position beacon to APRS-IS in iGate mode; RF in backup Digi mode.
@@ -32,8 +32,13 @@ static const char* DEFAULT_AP_PASSWORD = "1234567890";
 static const char* OWN_TOCALL = "APZTFM";
 static const char* PANEL_PASSWORD = "1234567890";
 static const char* PANEL_USER = "admin";
+
+// Tek noktadan yonetilen firmware surumu.
+// Bu ifadeyi sonraki surumlerde sadece burada degistir.
 static const char* FW_VERSION = "V2.1.0";
-// Eski yedeklerin uyumlulugu icin format kimligi degismez.
+
+// Yedek JSON biciminin kimligi firmware surumunden BAGIMSIZDIR.
+// Eski DEV7/DEV8 yedeklerinin geri yuklenebilmesi icin sabit tutulur.
 static const char* BACKUP_FORMAT = "TA1FM-V2.0-DEV7-settings";
 
 static constexpr int PIN_SCK=9, PIN_MISO=11, PIN_MOSI=10, PIN_CS=8;
@@ -602,8 +607,12 @@ void wifiTryNext(){
   for(uint8_t i=1;i<=5;i++){uint8_t n=(wifiCandidate+i)%5;if(wifiName(n).length()){wifiTry(n);return;}}
 }
 void beginWifi(){
-  bool anySavedWifi=cfg.ssid.length()>0;
-  for(int i=0;i<4;i++)if(extraWifiSsid[i].length()>0)anySavedWifi=true;
+  // Bos NVS/ilk kurulum icin STA -> AP_STA gecisini atla.
+  // Kullanici Wi-Fi ayari yoksa radyo dogrudan AP modunda baslatilir.
+  bool anySavedWifi = cfg.ssid.length() > 0;
+  for(int i=0;i<4;i++){
+    if(extraWifiSsid[i].length() > 0){anySavedWifi=true;break;}
+  }
   Serial.printf("[BOOT-DIAG] WiFi start, saved=%d, heap=%u\n",anySavedWifi?1:0,(unsigned)ESP.getFreeHeap());
   if(!anySavedWifi){
     Serial.println("[BOOT-DIAG] Factory setup: WIFI_AP mode begin");
@@ -619,6 +628,7 @@ void beginWifi(){
     if(apEnabled)Serial.printf("Kurulum AP: TA1FM-APRS-SETUP / IP: %s\n",WiFi.softAPIP().toString().c_str());
     return;
   }
+  // Kayitli Wi-Fi ile calisan, test edilmis mevcut STA yolunu koru.
   Serial.println("[BOOT-DIAG] Saved networks: WIFI_STA begin");
   WiFi.setSleep(false);
   WiFi.mode(WIFI_STA);
@@ -743,10 +753,10 @@ window.addEventListener('DOMContentLoaded',()=>{const m=sessionStorage.getItem('
   else if(title.startsWith("Mesajlasma /")) active="/messages";
   else if(title.startsWith("Sistem /")) active="/system";
   else if(title.startsWith("Yedek /")) active="/backup";
-  p+="<header class='topbar'><div class='brand'>&#128225; TA1FM LoRa APRS iGate & Digi</div><nav class='navitems' aria-label='Sayfa menusu'>";
+  p+="<header class='topbar'><div class='brand'>&#128225; TA1FM LoRa APRS Kontrol Panel</div><nav class='navitems' aria-label='Sayfa menusu'>";
   for(const char* path : {"/","/settings","/tracker","/messages","/telemetry","/wifi","/system","/backup"}){
     String dest=path;
-    String label=dest=="/"?"&#8962; Ana Panel":dest=="/settings"?"&#128225; iGate&amp;Digi":dest=="/tracker"?"&#9678; Tracker":dest=="/messages"?"&#9993; Mesajlar":dest=="/telemetry"?"&#9638; Telemetri":dest=="/wifi"?"&#128246; Wi-Fi":dest=="/system"?"&#9881; Sistem":"&#128190; Yedek";
+    String label=dest=="/"?"&#8962; Durum":dest=="/settings"?"&#128225; iGate&amp;Digi":dest=="/tracker"?"&#9678; Tracker":dest=="/messages"?"&#9993; Mesajlar":dest=="/telemetry"?"&#9638; Telemetri":dest=="/wifi"?"&#128246; Wi-Fi":dest=="/system"?"&#9881; Sistem":"&#128190; Yedek";
     p+="<a class='navitem"+String(active==dest?" active":"")+"' href='"+dest+"'"+String(active==dest?" aria-current='page'":"")+">"+label+"</a>";
   }
   p+="</nav></header><p class='muted'>"+htmlEscape(title)+"</p>";
@@ -1821,7 +1831,7 @@ void handleRxJson(){
 }
 void handleRxPage(){
   if(!accessAllowed())return;
-  String p=pageHeader("Son 15 RX Beacon - 15 saniyede bir guncellenir");
+  String p=pageHeader("Son 15 RX Beacon - 10 saniyede bir guncellenir");
   p+="<div class='card'>";
   p+="<p id='summary'>Yukleniyor...</p><div style='overflow-x:auto'><table><thead><tr><th>Saat</th><th>Cagri</th><th>RSSI</th><th>SNR</th><th>Islem</th></tr></thead><tbody id='rows'></tbody></table></div>";
   p+="<p class='subtle'>Satira tiklayinca tam APRS paketi gorulur. Sayfa sabit kalir, veri 15 sn'de bir yenilenir.</p>";
@@ -1833,7 +1843,7 @@ async function refreshRx(){try{
  for(const item of d.rows){const tr=document.createElement('tr');for(const k of ['time','call','rssi','snr','action']){const td=document.createElement('td');td.textContent=item[k];tr.appendChild(td)}tr.style.cursor='pointer';tr.onclick=()=>document.getElementById('fullPacket').textContent=item.packet;b.appendChild(tr)}
  document.getElementById('summary').textContent='Toplam RX: '+d.count+' | Listelenen: '+d.rows.length+' | Guncelleme: '+new Date().toLocaleTimeString('tr-TR');
 }catch(e){document.getElementById('summary').textContent='Baglanti hatasi: '+e.message}}
-refreshRx();setInterval(refreshRx,15000);
+refreshRx();setInterval(refreshRx,10000);
 </script>)JS";
   p+="</main></body></html>";server.send(200,"text/html; charset=utf-8",p);
 }
@@ -1994,7 +2004,7 @@ void handleTelemetry(){
   const char* modes[]={"Kapali","LoRa RF","APRS-IS","Ikisi de"};
   for(int i=0;i<4;i++)p+="<option value='"+String(i)+"' "+String(cfg.telemetryMode==i?"selected":"")+">"+modes[i]+"</option>";
   p+="</select><label>Aralik (15-240 dakika)</label><input type='number' name='minutes' min='15' max='240' value='"+String(cfg.telemetryMinutes)+"'>";
-  p+="<button type='submit'>Kaydet</button></form><small>Sensor bulunamaz veya okuma gecersizse hicbir telemetri paketi gonderilmez. WX degil APRS TLM kullanilir. RF TX limiti ortak korunur.</small></div></main></body></html>";
+  p+="<button type='submit'>Kaydet</button></form><small>Sensor bulunamaz veya okuma gecersizse hicbir telemetri paketi gonderilmez. APRS TLM kullanilir.</small></div></main></body></html>";
   server.send(200,"text/html; charset=utf-8",p);
 }
 void handleTelemetrySave(){
@@ -2227,9 +2237,9 @@ async function refreshMessages(){
    for(const m of data.messages){const tr=document.createElement('tr');for(const val of [m.time,m.channel,m.from,m.to,m.text,m.status]){const td=document.createElement('td');td.textContent=val;tr.appendChild(td)}body.appendChild(tr)}
    table.appendChild(body);box.replaceChildren(table);
  }catch(e){} }
-refreshMessages();setInterval(refreshMessages,3000);
+refreshMessages();setInterval(refreshMessages,10000);
 </script>)JS";
-  p+="<small>Sayfa 3 saniyede bir guncellenir. Siraya alindi / RF veya IS denendi, teslim onayi degildir. Otomatik mesaj koprusu yalniz izin verilen hedeflere acilir.</small></div></main></body></html>";
+  p+="<small>Sayfa 10 saniyede bir guncellenir.</small></div></main></body></html>";
   server.send(200,"text/html; charset=utf-8",p);
 }
 void handleMessagesApi(){
@@ -2308,11 +2318,11 @@ void handleProfileApply(){
   server.sendHeader("Location","/system");server.send(303,"text/plain","Profil uygulandi");
 }
 
-// DEV7: comprehensive and versioned settings backup. Credentials in export are PLAINTEXT.
+// Tam ayar yedegi: format kimligi sabit kalir. Sifreler exportta ACIK METINDIR.
 // Admin verifier is intentionally excluded; admin password is not reversible.
 void handleBackupExport(){
   if(!accessAllowed())return;
-  String j="{\"_format\":\"TA1FM-V2.0-DEV7-settings\",\"_version\":1,\"settings\":{";
+  String j=String("{\"_format\":\"")+BACKUP_FORMAT+"\",\"_version\":1,\"settings\":{";
   bool first=true;
   auto add=[&](const char* name,const String &value){
     if(!first)j+=",";first=false;
@@ -2571,8 +2581,9 @@ void handleBackupPage(){
   p+="<input id='restoreFile' type='file' accept='.json,application/json'>";
   p+="<button type='button' onclick='restoreAll()'>Geri Yukle ve Yeniden Baslat</button>";
   p+="<p class='subtle'>Dosya alindiginda butun alanlar kontrol edilir. Onaydan sonra ayarlar kaydedilir ve cihaz yeniden baslatilir.</p></section></div>";
-  p+="<div class='card'><h2>&#9888; Guvenlik</h2><p>Yedek JSON dosyasinda Wi-Fi, APRS-IS passcode ve kurulum AP sifresi <b>acik metin</b> bulunur. Dosyayi gizli saklayin. Yonetici sifresi/hash yedeklenmez ve geri yuklemede degismez.</p>";
-  p+="<p>Eski V1.5.x dosyalari yeni tam yedek biciminde degildir; bu sayfaya dogrudan geri yuklenemez.</p></div>";
+  p+="<div class='card'><h2>&#9888; Guvenlik</h2><p>Yedek JSON dosyasina Wi-Fi, APRS-IS passcode ve kurulum AP sifreleri dahildir.</p>";
+  p+="<p>TA1FM LoRa Aprs iGate & Digi & Tracker</p></div>";
+  p+="<script>const TA1FM_BACKUP_FORMAT='"+String(BACKUP_FORMAT)+"';</script>";
   p+=R"JS(<script>
 async function backupAll(){
  try{const r=await fetch('/backup/export',{cache:'no-store'});if(!r.ok)throw Error(await r.text());
@@ -2586,7 +2597,7 @@ async function restoreAll(){
  const input=document.getElementById('restoreFile');const f=input.files[0];
  if(!f||f.size>24000)throw Error('Gecerli ve 24 KB altinda JSON secin');
  const obj=JSON.parse(await f.text());
- if(obj._format!=='TA1FM-V2.0-DEV7-settings'||obj._version!==1||typeof obj.settings!=='object'||!obj.settings)throw Error('Desteklenmeyen yedek surumu');
+ if(obj._format!==TA1FM_BACKUP_FORMAT||obj._version!==1||typeof obj.settings!=='object'||!obj.settings)throw Error('Desteklenmeyen yedek surumu');
  if(!confirm('BUTUN ayarlar degistirilecek. Wi-Fi adresiniz ve AP sifreniz degisebilir. Devam edilsin mi?'))return;
  const params=new URLSearchParams();params.set('_format',obj._format);params.set('_version',String(obj._version));
  for(const [key,val] of Object.entries(obj.settings)){
@@ -2621,7 +2632,7 @@ void handleSystem(){
   p+="<button type='submit'>AP Sifresini Degistir</button></form></section>";
   p+="<section class='card'><h2>&#9211; Sistem Islemleri</h2><p class='subtle'>Yeniden baslatma ve yazilim yonetimi.</p>";
   p+="<button type='button' onclick='sysRestart()'>Cihazi Yeniden Baslat</button>";
-  p+="<p class='subtle'>Guncelleme, tanilama ve yedekleme baglantilari Hızlı Erişim kartinda.</p></section>";
+  p+="<p class='subtle'>Panelde gelen mesejlar ve Son RX bilgileri sıfırlanır.</p></section>";
   p+="</div><div class='system-col'>";
   p+="<section class='card'><h2>&#9783; Profiller</h2><p class='subtle'>Sabit veya mobil iGate ayarlarini hizla uygula.</p>";
   p+="<form method='POST' action='/profiles/apply'><div class='system-choices'>";
@@ -2630,7 +2641,7 @@ void handleSystem(){
   p+="<label><input type='radio' name='preset' value='mobileboth' "+String(cfg.igateUseGps && cfg.trackerMode==3?"checked":"")+"><span><b>Mobil iGate - LoRa + APRS-IS</b><small>GPS konumu, iki kanalda Tracker</small></span></label>";
   p+="</div><label><input type='checkbox' name='confirm' value='1' required> Profil degisikligini onayliyorum</label>";
   p+="<button type='submit'>Profili Uygula</button></form><small>Mesaj, BME280, Digi ve Wi-Fi ayarlari etkilenmez.</small></section>";
-  p+="<section class='card'><h2>&#9889; Hizli Erisim</h2><p class='subtle'>Guncelleme, tanilama ve yedek islemlerine tek dokunusla ulasin.</p>";
+  p+="<section class='card'><h2>&#9889; Hizli Erisim</h2><p class='subtle'>Guncelleme, tanilama ve yedek islemleri.</p>";
   p+="<div class='quick-links'>";
   p+="<a class='primary full' href='/ota'>&#8679; OTA Firmware Guncelle</a>";
   p+="<a href='/gps'>&#9678; GPS Durumu</a>";
