@@ -4,6 +4,14 @@
 
 [🚀 **Web Flasher — USB ile firmware yükle**](https://ta1fm.github.io/TA1FM-LoRa-APRS-iGate-Digipeater/) · [📦 Firmware dosyaları](https://github.com/TA1FM/TA1FM-LoRa-APRS-iGate-Digipeater) · [🏷️ Releases](https://github.com/TA1FM/TA1FM-LoRa-APRS-iGate-Digipeater/releases)
 
+## Heltec WSL V3 · V2.1.2 BETA
+
+- Canlı durum bilgileri dört tabloda toplandı. Beacon düğmeleri küçültüldü.
+- Sistem sekmesinde Profiller kaldırıldı. OLED tipi, uyku süresi ve pil kalibrasyonu bu sekmeye taşındı.
+- iGate sekmesindeki yinelenen Wi-Fi bağlantısı kaldırıldı. Mobil panel düzeni güncellendi.
+
+Cihazda **V2.1.2 TEST** görünür. [USB kurulumu](https://ta1fm.github.io/TA1FM-LoRa-APRS-iGate-Digipeater/) öncesinde ayarlarınızı yedekleyin. [USB imajı](heltec/WSL_V3/V2.1.2-BETA/TA1FM_iGate_V2_1_2_TEST.ino.merged.bin) · [OTA dosyası](heltec/WSL_V3/V2.1.2-BETA/TA1FM_iGate_V2_1_2_TEST.ino.bin)
+
 > **Güncelleme — 25 Kasım 2026:** Aşağıdaki üç kartın belirtilen firmware sürümleri kararlı olarak doğrulanmıştır. Bu doğrulama **yalnızca test edilen kart ve donanım yapılandırmaları** içindir; aynı işlemciyi kullanan her kartın otomatik desteklendiği anlamına gelmez.
 
 **Heltec güncellemesi (25 Kasım 2026):** 

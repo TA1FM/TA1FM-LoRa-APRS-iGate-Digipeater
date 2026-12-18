@@ -1,0 +1,16 @@
+{
+  "name": "TA1FM Heltec WSL V3 — V2.1.2 BETA",
+  "version": "2.1.2-beta",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../../heltec/WSL_V3/V2.1.2-BETA/TA1FM_iGate_V2_1_2_TEST.ino.merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
