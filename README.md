@@ -4,6 +4,16 @@
 
 [🚀 **Web Flasher — USB ile firmware yükle**](https://ta1fm.github.io/TA1FM-LoRa-APRS-iGate-Digipeater/) · [📦 Firmware dosyaları](https://github.com/TA1FM/TA1FM-LoRa-APRS-iGate-Digipeater) · [🏷️ Releases](https://github.com/TA1FM/TA1FM-LoRa-APRS-iGate-Digipeater/releases)
 
+## ESP32 DIY NoLoRa · V2.1.3 BETA
+
+- BME280 ve BMP280 otomatik algılama (0x76 / 0x77).
+- Telemetri sekmesinde 5 saniyede bir güncellenen sıcaklık, nem ve basınç ölçümleri. BMP280 ile nem kartı gizlenir.
+- APRS-IS telemetri aralığı 1–240 dakika.
+- Açılışta seri portta Wi-Fi IP adresi.
+- Yeni panel düzeni ve ayrı OLED/pil ayarları.
+
+Bu beta ESP32 DIY NoLoRa (klasik ESP32 WROOM) için derlenmiştir. Önceki DEV8.3 STABLE sürümü korunmuştur. [USB imajı](esp32diy/Esp32_NoLora/V2.1.3-BETA/TA1FM_iGate_V2_1_3_NoLora_TEST.ino.merged.bin) · [OTA dosyası](esp32diy/Esp32_NoLora/V2.1.3-BETA/TA1FM_iGate_V2_1_3_NoLora_TEST.ino.bin)
+
 ## Heltec WSL V3 · V2.1.2 BETA
 
 - Canlı durum bilgileri dört tabloda toplandı. Beacon düğmeleri küçültüldü.

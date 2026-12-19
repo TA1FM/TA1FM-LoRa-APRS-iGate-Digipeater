@@ -1,0 +1,16 @@
+{
+  "name": "TA1FM ESP32 DIY NoLoRa — V2.1.3 BETA",
+  "version": "2.1.3-beta",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "../../esp32diy/Esp32_NoLora/V2.1.3-BETA/TA1FM_iGate_V2_1_3_NoLora_TEST.ino.merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
