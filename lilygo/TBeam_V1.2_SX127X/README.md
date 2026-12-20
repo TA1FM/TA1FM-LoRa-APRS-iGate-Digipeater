@@ -1,5 +1,7 @@
 # LILYGO T-Beam V1.2 — SX127X
 
+**Güncel sürüm:** [V2.1.3 STABLE](V2.1.3/) — USB ve OTA dosyaları. Aşağıdaki bilgiler önceki kararlı arşive aittir.
+
 Bu klasör TA1FM **iGate / Digipeater / Tracker** yazılımının LILYGO T-Beam V1.2, **SX127X** LoRa radyo ailesi için ayrılmış firmware arşividir.
 
 ## Donanım ve durum

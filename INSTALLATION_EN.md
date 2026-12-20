@@ -1,14 +1,14 @@
 # TA1FM LoRa APRS — Installation & Usage Guide (English)
 
-Updated **25 November 2026** for the user-confirmed working/stable firmware builds. **Hardware variants are not interchangeable.**
+Updated **20 December 2026**. Hardware variants are not interchangeable.
 
 ## Supported firmware
 
 | Board | MCU / radio | Tested build | Archive |
 |---|---|---|---|
-| Heltec Wireless Stick Lite V3 | ESP32-S3 / SX1262 | V2.0.0 DEV8 **STABLE** | [DEV8](heltec/WSL_V3/DEV8/) |
-| LILYGO T-Beam V1.2 SX127X | ESP32 / SX127X (tested: SX1278) | DEV9.4 **STABLE** | [DEV9.4](lilygo/TBeam_V1.2_SX127X/) |
-| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / no LoRa | DEV8.3 **STABLE** | [DEV8.3](esp32diy/Esp32_NoLora/) |
+| Heltec Wireless Stick Lite V3 | ESP32-S3 / SX1262 | V2.1.3 **STABLE** | [V2.1.3](heltec/WSL_V3/V2.1.3/) |
+| LILYGO T-Beam V1.2 SX127X | ESP32 / SX127X (tested: SX1278) | V2.1.3 **STABLE** | [V2.1.3](lilygo/TBeam_V1.2_SX127X/V2.1.3/) |
+| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / no LoRa | DEV8.3 **STABLE** / V2.1.3 BETA | [Firmware](esp32diy/Esp32_NoLora/) |
 
 "Stable" refers to the user's confirmed tested hardware and build. It is **not** proof that all revisions with the same chipset work.
 
@@ -41,7 +41,7 @@ If no Wi-Fi network is configured, the setup AP may be started:
 | Panel user | `admin` |
 | Panel password | `1234567890` in the archived source builds; verify for your specific installation |
 
-Change the default passwords after setup and do not expose the local admin interface directly to the Internet. Heltec DEV8 also offers a PRG/GPIO0 button workflow for OLED pages and AP mode.
+Change the default passwords after setup and do not expose the local admin interface directly to the Internet. Heltec WSL V3 also offers a PRG/GPIO0 button workflow for OLED pages and AP mode.
 
 ## Features and operating modes
 
@@ -51,7 +51,7 @@ Change the default passwords after setup and do not expose the local admin inter
 
 The web panel includes status, iGate/Digi, Tracker, Messages, Telemetry, Wi-Fi, System/OTA and Backup sections, as supported by the board.
 
-Battery measurements depend on hardware: Heltec ADC, T-Beam AXP2101; an ESP32 DIY board without a connected measurement circuit reports unavailable, not a fabricated value. Optional BME280 telemetry requires the actual sensor.
+Battery measurements depend on hardware: Heltec ADC, T-Beam AXP2101; an ESP32 DIY board without a connected measurement circuit reports unavailable, not a fabricated value. BME280 and BMP280 are automatically detected. The live panel refreshes every 5 seconds. BMP280 has no humidity reading. APRS telemetry interval: 1–240 minutes. The first successful Wi-Fi connection prints the IP address at 115200 baud.
 
 ## Initial APRS configuration
 

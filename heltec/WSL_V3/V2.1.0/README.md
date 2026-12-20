@@ -17,7 +17,7 @@ Heltec Wireless Stick Lite V3 (ESP32-S3 + SX1262) icin V2.1.0 Arduino kaynak kod
 - `TA1FM_LoRa_APRS_iGate_V2_1_0.partitions.bin` — bolum tablosu
 - `boot_app0.bin` — OTA baslangic verisi
 
-Kaynak kod ve derlenmis BIN dosyalari GitHub klasorune yuklenmistir. Web Flasher varsayilan Heltec V2.1.0 secenegini kullanir.
+Kaynak kod ve derlenmis BIN dosyalari GitHub klasorune yuklenmistir. V2.1.0 arşiv olarak korunur. Güncel sürüm [V2.1.3 STABLE](../V2.1.3/) Web Flasher varsayılan seçeneğidir.
 
 **Test sonucu (25 Kasim 2026):** Kullanici V2.1.0 BIN dosyasini USB Web Flasher ile basariyla yukledigini ve onceki ayar JSON yedegini sorunsuz geri yukledigini dogruladi. Bu sonuc test edilen Heltec WSL V3 donanimi icin gecerlidir.
 

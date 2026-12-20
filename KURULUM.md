@@ -1,18 +1,18 @@
 # TA1FM APRS — Türkçe Kurulum ve Kullanım Rehberi
 
-Bu rehber **25 Kasım 2026 itibarıyla doğrulanan** Heltec DEV8, T-Beam DEV9.4 ve ESP32 DIY NoLoRa DEV8.3 sürümleri içindir.
+Bu rehber 20 Aralık 2026 itibarıyla yayımlanan firmware sürümleri içindir.
 
 ## 1. Doğru kart / firmware seçimi
 
 | Kart | İşlemci / radyo | Seçilecek Web Flasher sürümü |
 |---|---|---|
-| Heltec Wireless Stick Lite V3 | ESP32-S3 / SX1262 | **V2.0.0 DEV8** |
-| LILYGO T-Beam V1.2 SX127X | ESP32 / SX127X (test kartı SX1278) | **DEV9.4** |
-| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / radyo yok | **DEV8.3** |
+| Heltec Wireless Stick Lite V3 | ESP32-S3 / SX1262 | **V2.1.3 STABLE** |
+| LILYGO T-Beam V1.2 SX127X | ESP32 / SX127X (test kartı SX1278) | **V2.1.3 STABLE** |
+| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / radyo yok | **DEV8.3 STABLE / V2.1.3 BETA** |
 
 Desteklenen test donanımının dışındaki bir karta firmware yüklemeyin. Özellikle **SX127X T-Beam** firmware'i **SX1262/SX1268** modellerine uygun değildir. ESP32 DIY NoLoRa cihazı RF APRS yayın/alımı yapmaz.
 
-Kart firmware arşivleri: [Heltec](heltec/WSL_V3/DEV8/) · [T-Beam](lilygo/TBeam_V1.2_SX127X/) · [ESP32 DIY](esp32diy/Esp32_NoLora/).
+Kart firmware arşivleri: [Heltec](heltec/WSL_V3/V2.1.3/) · [T-Beam](lilygo/TBeam_V1.2_SX127X/) · [ESP32 DIY](esp32diy/Esp32_NoLora/).
 
 ## 2. Tarayıcıdan USB ile yükleme
 
@@ -47,7 +47,7 @@ Kayıtlı Wi-Fi yoksa cihaz `TA1FM-APRS-SETUP` kurulum ağı açabilir.
 - Panel kullanıcısı: `admin`
 - Bu üç kaynaktaki varsayılan panel şifresi: `1234567890`
 
-Cihazın erişim noktasına bağlanıp ağ listesinden ev Wi-Fi'nizi seçin. Normal STA bağlantısı kurulduğunda cihazın IP adresi üzerinden web panelini açın. Heltec DEV8'in **PRG/GPIO0** tuşuna uzun basarak AP moduna geçiş özelliği bulunur. AP davranışı / buton donanımı diğer kartlarda aynı olmak zorunda değildir.
+Cihazın erişim noktasına bağlanıp ağ listesinden ev Wi-Fi'nizi seçin. Normal STA bağlantısı kurulduğunda cihazın IP adresi üzerinden web panelini açın. Heltec WSL V3'ün **PRG/GPIO0** tuşuna uzun basarak AP moduna geçiş özelliği bulunur. AP davranışı / buton donanımı diğer kartlarda aynı olmak zorunda değildir.
 
 İlk açılıştan sonra varsayılan şifreleri değiştirin; paneli internete doğrudan yayınlamayın.
 
@@ -95,11 +95,11 @@ Mesajlar ekranından hedef çağrı işaretini ve metni girerek uygun kanaldan g
 
 ## 9. OLED, pil ve sensörler
 
-- **Heltec DEV8:** OLED ekran sayfaları; kısa PRG tuş basımıyla ekran dolaşma, uzun basımla AP modu. Harici ekran SSD1306/SH1106 seçeneğine göre yapılandırılır.
-- **T-Beam DEV9.4:** SSD1306 OLED ve GPS çalıştığı doğrulandı; pil/güç yönetimi AXP2101.
+- **Heltec WSL V3:** OLED ekran sayfaları; kısa PRG tuş basımıyla ekran dolaşma, uzun basımla AP modu. Harici ekran SSD1306/SH1106 seçeneğine göre yapılandırılır.
+- **T-Beam V1.2:** SSD1306 OLED ve GPS çalıştığı doğrulandı; pil/güç yönetimi AXP2101.
 - **ESP32 DIY:** Harici OLED I²C ve GPS UART, pil ölçümü için harici uygun devre yoksa **N/A**.
 
-Pil yüzdesi ölçüm yöntemine bağlı yaklaşık değerdir. BME280 sensörü yoksa uydurma sıcaklık/nem/basınç verisi gönderilmemelidir. RF güç ayarları kartın donanım limitlerine bağlıdır; SX127X ve SX1262 sınırlarını eşit varsaymayın.
+Pil yüzdesi ölçüm yöntemine bağlı yaklaşık değerdir. BME280 veya BMP280 otomatik algılanır. Telemetri sekmesinde canlı ölçümler 5 saniyede yenilenir. BMP280 nem ölçmez. APRS telemetri aralığı 1–240 dakikadır. Wi-Fi IP adresi ilk başarılı bağlantıda seri monitöre yazılır (115200 baud). RF güç ayarları kartın donanım limitlerine bağlıdır; SX127X ve SX1262 sınırlarını eşit varsaymayın.
 
 ## 10. OTA güncelleme
 

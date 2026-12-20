@@ -1,6 +1,6 @@
 # TA1FM MultiBoard — Arduino IDE Derleme Rehberi
 
-**Son güncelleme: 25 Kasım 2026.** Bu rehber kartlara özel son çalışan firmware sürümleri içindir.
+**Son güncelleme: 20 Aralık 2026.** V2.1.3 hazır BIN dosyaları Web Flasher ve Releases üzerinden sunulur. Aşağıdaki derleme adımları eski yayımlanmış kaynak sürümleri içindir.
 
 [🚀 Web Flasher](https://ta1fm.github.io/TA1FM-LoRa-APRS-iGate-Digipeater/) kullanıldığında **Arduino IDE ile derleme gerekmez**. Aşağıdaki adımlar kaynak koddan derlemek isteyenler içindir.
 
@@ -8,7 +8,7 @@
 
 | Firmware | Arduino IDE Board | İşlemci | Radyo |
 |---|---|---|---|
-| [Heltec V2.0.0 DEV8](heltec/WSL_V3/DEV8/) | **ESP32S3 Dev Module** | ESP32-S3 | SX1262 |
+| [Heltec V2.1.0](heltec/WSL_V3/V2.1.0/) | **ESP32S3 Dev Module** | ESP32-S3 | SX1262 |
 | [LILYGO T-Beam V1.2 DEV9.4](lilygo/TBeam_V1.2_SX127X/) | **ESP32 Dev Module** | ESP32 | SX127X (test edilen SX1278) |
 | [ESP32 DIY NoLoRa DEV8.3](esp32diy/Esp32_NoLora/) | **ESP32 Dev Module** | ESP32 | Yok |
 
@@ -31,12 +31,12 @@ Sürüm değişiklikleri derleme veya kart davranışını etkileyebilir.
 
 ## 3. Kaynak kod düzeni ve variant seçimi
 
-- **Heltec DEV8** kaynak kodu [kart klasöründe](heltec/WSL_V3/DEV8/) bağımsız `.ino` olarak yer alır.
+- **Heltec V2.1.0** kaynak kodu [kart klasöründe](heltec/WSL_V3/V2.1.0/) bağımsız `.ino` olarak yer alır.
 - **T-Beam DEV9.4** ve **DIY NoLoRa DEV8.3** sürümlerinin kaynak kodları `#include "board_config.h"` kullanır.
 - Bu MultiBoard kaynakları için **`board_config.h`** ve **`variants/boards/`, `variants/radios/`** altındaki ilgili `.h` dosyaları gerekir.
 - **Bu yardımcı .h dosyaları artık ilgili GitHub kart klasörlerine yüklenmiştir.** Kaynak koddan derleme için `.ino`, `board_config.h` ve `variants/` dizinini birlikte indirin. T-Beam profilinde `TA1FM_BOARD_LILYGO_TBEAM_V12_SX1278`, DIY NoLoRa profilinde `TA1FM_BOARD_ESP32_DEVKIT_30` ve `TA1FM_RADIO_NONE` seçili olmalıdır.
 - Eski çalışan kaynak klasörünüzdeki **eşleşen `.h` dosyalarını** aynı Arduino sketch dizininde saklayın. Farklı sürümlerin `.h` dosyalarını rastgele karıştırmayın.
-- Gelecekte tek ana yazılım ve seçimle çoklu kart desteği hedeflenmektedir; tüm kartlarda tam otomatik algılama doğrulanmış değildir.
+- V2.1.3 ortak variant yapısından kartlara özel derlenmiştir. V2.1.3 geliştirme ortamında ayrıca Adafruit BMP280 Library kullanılır.
 
 ## 4. Derleme ve yükleme
 

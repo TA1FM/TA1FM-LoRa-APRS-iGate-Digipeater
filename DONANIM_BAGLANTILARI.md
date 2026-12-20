@@ -1,6 +1,6 @@
 # TA1FM MultiBoard — Donanım Bağlantıları
 
-**25 Kasım 2026** itibarıyla test edilen kartların bağlantı bilgileri. Yeni kart revizyonlarında üretici şemasını ve fiziksel PCB işaretlerini ayrıca doğrulayın. Bu tabloları başka T-Beam varyantlarına aynen uygulamayın.
+**20 Aralık 2026** itibarıyla test edilen kartların bağlantı bilgileri. Yeni kart revizyonlarında üretici şemasını ve fiziksel PCB işaretlerini ayrıca doğrulayın. Bu tabloları başka T-Beam varyantlarına aynen uygulamayın.
 
 ## 1. Desteklenen cihazlar
 
@@ -16,7 +16,7 @@
 |---|---|
 | LoRa SCK / MISO / MOSI / CS | **9 / 11 / 10 / 8** |
 | LoRa RST / DIO1 / BUSY | **12 / 14 / 13** |
-| OLED ve BME280 I²C Wire1 SDA / SCL | **41 / 42** |
+| OLED ve BME280/BMP280 I²C Wire1 SDA / SCL | **41 / 42** |
 | GPS TX → ESP32 RX | **47** |
 | GPS RX ← ESP32 TX | **48** |
 | PRG / ekran-AP tuşu | **0** |
@@ -24,7 +24,7 @@
 | Batarya ADC kontrol | **37** |
 | GPS baud | **9600** |
 
-Harici SSD1306/SH1106 OLED ve isteğe bağlı BME280, I²C üzerinden bağlanır. Kartın OLED seçimi ekran modeline göre yapılır. Li-ion pil ölçümü mevcut kartın ADC/devre oranına bağlıdır; gerekirse voltmetreyle kalibre edilmelidir.
+Harici SSD1306/SH1106 OLED ve isteğe bağlı BME280/BMP280, I²C üzerinden bağlanır. Kartın OLED seçimi ekran modeline göre yapılır. Li-ion pil ölçümü mevcut kartın ADC/devre oranına bağlıdır; gerekirse voltmetreyle kalibre edilmelidir.
 
 ## 3. LILYGO T-Beam V1.2 — SX127X / AXP2101
 
