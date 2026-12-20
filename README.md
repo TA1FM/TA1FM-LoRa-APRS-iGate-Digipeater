@@ -6,7 +6,7 @@
 
 ## V2.1.3 STABLE — 20 Aralık 2026
 
-Heltec WSL V3 ve T-Beam SX127X için V2.1.3 STABLE yayımlandı. ESP32 DIY NoLoRa V2.1.3 BETA ile DEV8.3 STABLE seçenekleri korunuyor. Kararlılık beyanı kullanıcı tarafından test edilen kartlar ve donanımlar içindir.
+Heltec WSL V3, LILYGO T-Beam V1.2 SX127X ve ESP32 DIY NoLoRa için V2.1.3 STABLE yayımlandı. Önceki sürümler arşivde ve Web Flasher'da korunuyor. Kararlılık beyanı kullanıcı tarafından test edilen kartlar ve donanımlar içindir.
 
 - BME280/BMP280 otomatik algılama (0x76/0x77), 5 saniyede bir canlı sıcaklık, nem ve basınç. BMP280 ile nem kartı gizlenir.
 - Telemetri aralığı 1–240 dakika; APRS gönderimi kapalıyken panelde yerel ölçüm.
@@ -20,7 +20,7 @@ Heltec WSL V3 ve T-Beam SX127X için V2.1.3 STABLE yayımlandı. ESP32 DIY NoLoR
 |---|---|---|---|
 | **Heltec WSL V3** | ESP32-S3 + SX1262 | **V2.1.3 STABLE** | [USB](heltec/WSL_V3/V2.1.3/TA1FM_V2_1_3_Heltec_WSL_V3.merged.bin) · [OTA](heltec/WSL_V3/V2.1.3/TA1FM_V2_1_3_Heltec_WSL_V3.bin) |
 | **LILYGO T-Beam V1.2 SX127X** | ESP32 + SX127X / AXP2101 | **V2.1.3 STABLE** | [USB](lilygo/TBeam_V1.2_SX127X/V2.1.3/TA1FM_V2_1_3_TBeam_V1_2_SX127X.merged.bin) · [OTA](lilygo/TBeam_V1.2_SX127X/V2.1.3/TA1FM_V2_1_3_TBeam_V1_2_SX127X.bin) |
-| ESP32 DIY NoLoRa | ESP32 WROOM / LoRa yok | DEV8.3 STABLE / V2.1.3 BETA | [Firmware arşivi](esp32diy/Esp32_NoLora/) |
+| **ESP32 DIY NoLoRa** | ESP32 WROOM / LoRa yok | **V2.1.3 STABLE** | [USB](esp32diy/Esp32_NoLora/V2.1.3/TA1FM_V2_1_3_ESP32_DIY_NoLoRa.merged.bin) · [OTA](esp32diy/Esp32_NoLora/V2.1.3/TA1FM_V2_1_3_ESP32_DIY_NoLoRa.bin) |
 
 [GitHub Releases](https://github.com/TA1FM/TA1FM-LoRa-APRS-iGate-Digipeater/releases) · [Web Flasher](https://ta1fm.github.io/TA1FM-LoRa-APRS-iGate-Digipeater/)
 

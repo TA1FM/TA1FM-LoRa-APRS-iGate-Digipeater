@@ -6,11 +6,19 @@ Bu klasör, **ESP32 DevKit 30-pin / LoRa modülü olmayan** TA1FM Wi-Fi APRS-IS 
 - LoRa: **YOK** — radyo üzerinden gönderim/alım yapılmaz
 - GPS UART: RX GPIO16, TX GPIO17
 - OLED I²C: SDA GPIO21, SCL GPIO22
-- Durum: **DEV8.3 STABLE — kullanıcı tarafından 25 Kasım 2026'da kararlı çalıştığı doğrulandı.** Bu sürüm **LoRa modülsüz** DIY kart içindir.
+- Durum: **V2.1.3 STABLE — 20 Aralık 2026.** Bu sürüm **LoRa modülsüz** DIY kart içindir.
 
-## Firmware dosyaları
+## V2.1.3 STABLE firmware dosyaları
 
-Aşağıdaki firmware dosyaları GitHub klasörüne yüklenmiştir:
+- [USB kurulumu için birleşik BIN](V2.1.3/TA1FM_V2_1_3_ESP32_DIY_NoLoRa.merged.bin)
+- [OTA güncelleme için uygulama BIN](V2.1.3/TA1FM_V2_1_3_ESP32_DIY_NoLoRa.bin)
+- [V2.1.3 sürüm notları](../../RELEASE_NOTES/V2.1.3-STABLE.md)
+
+BME280/BMP280 otomatik algılama, canlı telemetri, 1–240 dakika APRS-IS telemetri aralığı ve açılışta seri portta IP bilgisi. RF yoktur.
+
+## Eski DEV8.3 firmware ve kaynak arşivi
+
+Aşağıdaki dosyalar önceki sürüme aittir. [V2.1.3 BETA](V2.1.3-BETA/) da arşivde korunur:
 
 | Dosya | Amaç |
 |---|---|

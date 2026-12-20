@@ -8,7 +8,7 @@ Updated **20 December 2026**. Hardware variants are not interchangeable.
 |---|---|---|---|
 | Heltec Wireless Stick Lite V3 | ESP32-S3 / SX1262 | V2.1.3 **STABLE** | [V2.1.3](heltec/WSL_V3/V2.1.3/) |
 | LILYGO T-Beam V1.2 SX127X | ESP32 / SX127X (tested: SX1278) | V2.1.3 **STABLE** | [V2.1.3](lilygo/TBeam_V1.2_SX127X/V2.1.3/) |
-| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / no LoRa | DEV8.3 **STABLE** / V2.1.3 BETA | [Firmware](esp32diy/Esp32_NoLora/) |
+| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / no LoRa | V2.1.3 **STABLE** | [V2.1.3](esp32diy/Esp32_NoLora/V2.1.3/) |
 
 "Stable" refers to the user's confirmed tested hardware and build. It is **not** proof that all revisions with the same chipset work.
 

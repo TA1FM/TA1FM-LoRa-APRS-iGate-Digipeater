@@ -8,11 +8,11 @@ Bu rehber 20 Aralık 2026 itibarıyla yayımlanan firmware sürümleri içindir.
 |---|---|---|
 | Heltec Wireless Stick Lite V3 | ESP32-S3 / SX1262 | **V2.1.3 STABLE** |
 | LILYGO T-Beam V1.2 SX127X | ESP32 / SX127X (test kartı SX1278) | **V2.1.3 STABLE** |
-| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / radyo yok | **DEV8.3 STABLE / V2.1.3 BETA** |
+| ESP32 DIY 30-pin NoLoRa | ESP32 WROOM / radyo yok | **V2.1.3 STABLE** |
 
 Desteklenen test donanımının dışındaki bir karta firmware yüklemeyin. Özellikle **SX127X T-Beam** firmware'i **SX1262/SX1268** modellerine uygun değildir. ESP32 DIY NoLoRa cihazı RF APRS yayın/alımı yapmaz.
 
-Kart firmware arşivleri: [Heltec](heltec/WSL_V3/V2.1.3/) · [T-Beam](lilygo/TBeam_V1.2_SX127X/) · [ESP32 DIY](esp32diy/Esp32_NoLora/).
+Kart firmware arşivleri: [Heltec](heltec/WSL_V3/V2.1.3/) · [T-Beam](lilygo/TBeam_V1.2_SX127X/) · [ESP32 DIY](esp32diy/Esp32_NoLora/V2.1.3/).
 
 ## 2. Tarayıcıdan USB ile yükleme
 
